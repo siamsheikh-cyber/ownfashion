@@ -6,6 +6,8 @@ import { postsData } from '@/lib/postData';
 
 export const STORAGE_KEY = 'ownfashion_admin_blogs';
 export const POSTS_UPDATED_EVENT = 'ownfashion_posts_updated';
+export const DATA_VERSION_KEY = 'ownfashion_data_version';
+export const DATA_VERSION = 'v2-kitchen-gadgets'; // Bump this to force a re-seed
 
 // Map existing Post data into AdminBlogPost format for seeding
 export function seedFromPostsData(): AdminBlogPost[] {
@@ -13,7 +15,7 @@ export function seedFromPostsData(): AdminBlogPost[] {
     id: post.id || `seed-${index + 1}`,
     title: post.title,
     slug: post.slug || slugify(post.title),
-    category: post.category || 'TRENDY WEAR',
+    category: post.category || 'SMART GADGETS',
     date: post.publishedAt || new Date().toISOString().split('T')[0],
     excerpt: post.description || '',
     content: post.contentBlocks
@@ -32,7 +34,6 @@ export function seedFromPostsData(): AdminBlogPost[] {
     featured: index < 2,
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
-    season: (post.season || 'FALL').toUpperCase(),
     subtitle: post.subtitle || '',
     readTime: post.readTime || '5 min read',
     author: post.author,
@@ -73,6 +74,13 @@ export function loadPosts(): AdminBlogPost[] {
     return seedFromPostsData();
   }
   try {
+    // If the data version has changed, wipe old cached posts and re-seed
+    const storedVersion = localStorage.getItem(DATA_VERSION_KEY);
+    if (storedVersion !== DATA_VERSION) {
+      localStorage.removeItem(STORAGE_KEY);
+      localStorage.setItem(DATA_VERSION_KEY, DATA_VERSION);
+    }
+
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw) as AdminBlogPost[];

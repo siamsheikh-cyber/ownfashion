@@ -29,8 +29,7 @@ export interface ContentBlock {
 export interface Article {
   id?: string;
   slug?: string;
-  category: 'SEASONAL COMFORT' | 'TRENDY WEAR' | string;
-  season?: 'Spring' | 'Summer' | 'Fall' | 'Winter' | string;
+  category: 'SMART GADGETS' | 'PREP & COOKING TOOLS' | 'STORAGE & ORGANIZATION' | string;
   title: string;
   subtitle?: string;
   readTime: string;

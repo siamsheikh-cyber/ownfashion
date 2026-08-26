@@ -6,10 +6,10 @@ import { useBlogPosts, getPostsByCategory, sortPostsByDateDesc } from '@/lib/adm
 export default function TrendingSection() {
   const { posts } = useBlogPosts();
 
-  // Filter posts where category = "TRENDY WEAR" (case-insensitive), sorted by date descending, max 3
-  let trendyPosts = getPostsByCategory(posts, "TRENDY WEAR", 3);
+  // Filter posts where category = "STORAGE & ORGANIZATION", sorted by date descending, max 3
+  let trendyPosts = getPostsByCategory(posts, "STORAGE & ORGANIZATION", 3);
 
-  // Graceful fallback: If no trendy wear posts found, use top 3 newest posts
+  // Graceful fallback: If no storage & organization posts found, use top 3 newest posts
   if (trendyPosts.length === 0) {
     trendyPosts = sortPostsByDateDesc(posts).slice(0, 3);
   }
@@ -35,10 +35,10 @@ export default function TrendingSection() {
           className="text-primary italic mb-4"
           style={{ fontFamily: 'Georgia, serif', fontSize: 'clamp(32px, 4vw, 40px)', lineHeight: '1.2', fontWeight: 400 }}
         >
-          Seasonal Trends &amp; Categories
+          Storage &amp; Organization Picks
         </h2>
         <p className="text-on-surface-variant" style={{ fontFamily: 'Literata, serif', fontSize: '16px', lineHeight: '1.6' }}>
-          Curated perspectives on the silhouettes and palettes defining the current moment.
+          Smart Solutions to Keep Your Kitchen Space Neat and Organized
         </p>
       </div>
 

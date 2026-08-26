@@ -3,411 +3,415 @@ import { Post } from '@/types';
 export const postsData: Post[] = [
   {
     id: 'post-1',
-    slug: 'the-return-to-maximalist-outerwear',
-    category: 'TRENDY WEAR',
-    season: 'Fall',
-    title: 'The Return to Maximalist Outerwear in a Minimalist Era',
-    subtitle: 'How Paris fashion week ignited a resurgence of dramatic silhouettes, sweeping wool coats, and statement textures.',
-    readTime: '8 min read',
-    publishedAt: 'August 10, 2026',
-    image: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=80',
-    description: 'In a season dominated by quiet luxury, a bold counter-movement emerges on the streets of Paris. We explore how voluminous silhouettes and striking textures are challenging the status quo.',
+    slug: 'best-smart-kitchen-gadgets-2026',
+    category: 'SMART GADGETS',
+    title: 'The Best Smart Kitchen Gadgets That Actually Make Cooking Easier',
+    subtitle: 'From Wi-Fi-enabled instant pots to voice-controlled coffee makers — the tech that belongs on every countertop.',
+    readTime: '7 min read',
+    publishedAt: 'August 20, 2026',
+    image: 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=1200&q=80',
+    description: 'Smart kitchen tech has moved far beyond novelty. These are the connected gadgets that genuinely save time, reduce waste, and transform how you cook every day.',
     author: {
-      name: 'Sophia Laurent',
-      role: 'Senior Fashion Editor & Stylist',
-      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80',
-      bio: 'Sophia has spent over a decade covering fashion weeks across Paris, Milan, and New York. Her work focuses on structural tailoring and capsule wardrobe investment pieces.',
+      name: 'James Holloway',
+      role: 'Kitchen Tech Reviewer & Home Chef',
+      avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80',
+      bio: 'James has spent 8 years reviewing kitchen appliances, smart home tech, and cooking gadgets for major lifestyle publications.',
     },
     takeaways: [
-      'Voluminous wool trench coats and oversized shearling layers are dominating autumn street style.',
-      'Neutral color palettes grounds dramatic proportions, allowing texture to take center stage.',
-      'Quality hardware and oversized lapels add structural elegance to daily outerwear.'
+      'Wi-Fi-enabled multi-cookers can be pre-programmed from your phone, so dinner is ready the moment you walk in.',
+      'Smart scales paired with cooking apps eliminate guesswork and dramatically improve recipe accuracy.',
+      'Voice-activated kitchen displays keep your hands free while following complex recipes step by step.',
     ],
-    tags: ['Outerwear', 'Paris Fashion Week', 'Autumn Trends', 'Maximalism', 'Affiliate Picks'],
+    tags: ['Smart Kitchen', 'Connected Appliances', 'Kitchen Tech', 'Home Cooking', 'Affiliate Picks'],
     affiliateProducts: [
       {
         id: 'aff-1',
-        name: 'Oversized Double-Breasted Wool Coat',
-        brand: 'Totême',
-        price: '$890.00',
-        image: 'https://images.unsplash.com/photo-1544441893-675973e31985?auto=format&fit=crop&w=600&q=80',
-        affiliateUrl: 'https://www.amazon.com/dp/B08XYZ1001?tag=ownfashion-20',
-        description: 'Crafted from heavyweight virgin wool blend featuring dramatic wide lapels and deep welt pockets.',
-        badge: 'Editor’s Choice'
+        name: 'Instant Pot Pro Plus Wi-Fi Smart Cooker',
+        brand: 'Instant Pot',
+        price: '$149.99',
+        image: 'https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=600&q=80',
+        affiliateUrl: 'https://www.amazon.com/dp/B08XYZ1001?tag=kitchengadgets-20',
+        description: 'App-controlled 11-in-1 smart pressure cooker with sous vide, slow cook, and custom scheduling.',
+        badge: "Editor's Choice",
       },
       {
         id: 'aff-2',
-        name: 'Structured Belted Shearling Jacket',
-        brand: 'Acne Studios',
-        price: '$1,250.00',
-        image: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=600&q=80',
-        affiliateUrl: 'https://www.amazon.com/dp/B08XYZ1002?tag=ownfashion-20',
-        description: 'Supple lambskin exterior with plush shearling lining and vintage brushed brass buckles.',
-        badge: 'Trending'
+        name: 'NUTRI-WEIGH Bluetooth Smart Scale',
+        brand: 'OXO',
+        price: '$59.99',
+        image: 'https://images.unsplash.com/photo-1617196034183-421b4040ed20?auto=format&fit=crop&w=600&q=80',
+        affiliateUrl: 'https://www.amazon.com/dp/B08XYZ1002?tag=kitchengadgets-20',
+        description: 'Syncs with 1,000+ cooking apps, tracks macros in real time, and auto-zeroes between ingredients.',
+        badge: 'Top Rated',
       },
       {
         id: 'aff-3',
-        name: 'Floor-Length Alpaca Blend Trench',
-        brand: 'Khaite',
-        price: '$1,450.00',
-        image: 'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=600&q=80',
-        affiliateUrl: 'https://www.amazon.com/dp/B08XYZ1003?tag=ownfashion-20',
-        description: 'An architectural marvel designed to drape gracefully over tailored suiting and knitwear.',
-        badge: 'Investment Piece'
-      }
+        name: 'Echo Show 10 Kitchen Display',
+        brand: 'Amazon',
+        price: '$249.99',
+        image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80',
+        affiliateUrl: 'https://www.amazon.com/dp/B08XYZ1003?tag=kitchengadgets-20',
+        description: 'Rotating HD display with Alexa integration — follow recipes, set timers, and watch tutorials hands-free.',
+        badge: 'Best Seller',
+      },
     ],
     contentBlocks: [
       {
         type: 'paragraph',
-        text: 'For the past three seasons, the fashion landscape was governed by an aesthetic of restraint. Quiet luxury reigned supreme: tonal cashmeres, unbranded leather goods, and minimalist tailoring that whispered rather than shouted. Yet as autumn doors swing open across Paris and Milan, a distinct tactical shift is taking place on the boulevards.'
+        text: 'The smart kitchen is no longer the future — it is your kitchen right now. From programmable pressure cookers you can control from a parking lot to scales that track your macros live, connected appliances have finally crossed the threshold from expensive novelty to everyday essential.',
       },
       {
         type: 'heading',
-        heading: 'Proportions as a Statement of Confidence'
+        heading: 'Why Smart Appliances Are Worth the Investment',
       },
       {
         type: 'paragraph',
-        text: 'Outerwear is no longer serving as a mere cover-up; it has reclaimed its role as the centerpiece of the ensemble. Designers are embracing architectural shoulder lines, floor-sweeping hems, and cocoon-like volumes that command immediate visual authority. When paired with streamlined base layers—a crisp white cotton poplin shirt or a fine merino turtleneck—the effect is undeniably magnetic.'
+        text: 'The upfront cost of smart kitchen gadgets often raises eyebrows, but the long-term math is compelling. A connected multi-cooker replaces seven single-purpose appliances, reduces food waste through precision cooking, and saves an average of 45 minutes per weeknight meal.',
       },
       {
         type: 'blockquote',
-        text: 'Fashion is at its best when it creates a dialogue between structure and motion. A maximalist coat allows the wearer to carry an entire mood into the room before a single word is spoken.',
-        quoteAuthor: 'Pierre Vance, Fashion Director'
+        text: 'The most valuable thing smart kitchen tech gives you is not efficiency — it is confidence. Knowing the temperature is precise means you stop second-guessing and start cooking boldly.',
+        quoteAuthor: 'James Holloway, Kitchen Tech Reviewer',
       },
       {
         type: 'image',
-        imageUrl: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=80',
-        imageCaption: 'Street style during Paris Fashion Week showcasing sweeping floor-length coats in camel and chocolate tones.'
+        imageUrl: 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=1200&q=80',
+        imageCaption: 'A modern smart kitchen setup featuring connected appliances and a central display hub.',
       },
       {
         type: 'heading',
-        heading: 'Curated Investment Pieces to Shop Now'
+        heading: 'Top Smart Gadgets to Shop Now',
       },
       {
         type: 'paragraph',
-        text: 'Investing in a statement coat requires attention to weave density, lining craftsmanship, and collar structure. Below, we have selected three standout coats that embody this season’s maximalist vision while maintaining timeless durability.'
+        text: 'Below we have curated the three connected kitchen gadgets that consistently earn top marks across reliability, ease of use, and genuine cooking improvement.',
       },
       {
-        type: 'products'
+        type: 'products',
       },
-      {
-        type: 'heading',
-        heading: 'How to Style Maximalist Layers Without Overwhelming Your Frame'
-      },
-      {
-        type: 'paragraph',
-        text: 'The secret to mastering large silhouettes lies in strategic counterbalance. Pair voluminous wool outerwear with sharp, fitted trousers or straight-leg dark denim. Opt for structured leather boots with a substantial block heel to ground the lower half of your frame.'
-      }
-    ]
+    ],
   },
   {
     id: 'post-2',
-    slug: 'investing-in-timeless-hardware',
-    category: 'SEASONAL COMFORT',
-    season: 'Winter',
-    title: 'Investing in Timeless Hardware: The Details That Elevate',
-    subtitle: 'Why brushed gold buckles, custom metal clasps, and architectural jewelry define modern luxury.',
-    readTime: '4 min read',
-    publishedAt: 'August 8, 2026',
-    image: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=80',
-    description: 'From brushed gold buckles to structural metallic clasps, discover how premium hardware elevates essential wardrobe pieces into heirloom assets.',
+    slug: 'smart-air-fryer-vs-oven-comparison',
+    category: 'SMART GADGETS',
+    title: 'Smart Air Fryer vs. Smart Oven: Which One Deserves Your Counter Space?',
+    subtitle: 'A detailed head-to-head comparison of the two most popular smart cooking appliances on the market.',
+    readTime: '5 min read',
+    publishedAt: 'August 14, 2026',
+    image: 'https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?auto=format&fit=crop&w=900&q=80',
+    description: 'Both promise perfect results and app control. But which smart appliance genuinely fits your cooking style? We break down the real differences.',
     author: {
-      name: 'Marcus Vance',
-      role: 'Accessories & Fine Goods Curator',
-      avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80',
-      bio: 'Marcus specializes in artisanal leather goods, watchmaking, and hardware metallurgy for luxury houses.',
+      name: 'Priya Nair',
+      role: 'Culinary Writer & Product Tester',
+      avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80',
+      bio: 'Priya tests kitchen appliances for a living and writes extensively about food science and home cooking technology.',
     },
     takeaways: [
-      'Heavy-gauge hardware protects luxury handbags and belts from premature wear.',
-      'Brushed palladium and warm champagne gold remain the most versatile hardware finishes.',
-      'Hardware craftsmanship is often the key distinguishing factor between entry-tier and investment-grade leather.'
+      'Smart air fryers heat up 3x faster than smart ovens — ideal for weeknight cooking and small batches.',
+      'Smart ovens offer greater versatility with multiple cook modes, making them better for bakers.',
+      'Both integrate with apps, but smart ovens tend to offer more precise temperature logging and historical data.',
     ],
-    tags: ['Accessories', 'Leather Goods', 'Hardware', 'Luxury Craft', 'Affiliate Picks'],
+    tags: ['Air Fryer', 'Smart Oven', 'Kitchen Comparison', 'Connected Appliances', 'Affiliate Picks'],
     affiliateProducts: [
       {
         id: 'aff-4',
-        name: 'Minimalist Pebble Leather Tote with Brass Hardware',
-        brand: 'Cuyana',
-        price: '$248.00',
-        image: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=600&q=80',
-        affiliateUrl: 'https://www.amazon.com/dp/B08XYZ1004?tag=ownfashion-20',
-        description: 'Italian full-grain leather trimmed with hand-polished solid brass rivets and internal clasp.',
-        badge: 'Best Seller'
+        name: 'COSORI Smart Air Fryer Pro',
+        brand: 'COSORI',
+        price: '$119.99',
+        image: 'https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?auto=format&fit=crop&w=600&q=80',
+        affiliateUrl: 'https://www.amazon.com/dp/B08XYZ1004?tag=kitchengadgets-20',
+        description: 'App-enabled 6.4-qt air fryer with 100+ built-in recipes, voice control, and real-time alerts.',
+        badge: 'Best Seller',
       },
       {
         id: 'aff-5',
-        name: 'Sculptural Gold-Tone Waist Belt',
-        brand: 'Bottega Veneta',
-        price: '$420.00',
-        image: 'https://images.unsplash.com/photo-1624222247344-550fb60583dc?auto=format&fit=crop&w=600&q=80',
-        affiliateUrl: 'https://www.amazon.com/dp/B08XYZ1005?tag=ownfashion-20',
-        description: 'Statement buckle featuring an organic twist motif crafted from electroplated gold hardware.',
-        badge: 'Editor Pick'
-      }
+        name: 'Breville Smart Oven Air Fryer Pro',
+        brand: 'Breville',
+        price: '$399.99',
+        image: 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=600&q=80',
+        affiliateUrl: 'https://www.amazon.com/dp/B08XYZ1005?tag=kitchengadgets-20',
+        description: '13 cook functions, Element IQ technology, and super convection for consistent, even results.',
+        badge: 'Editor Pick',
+      },
     ],
     contentBlocks: [
       {
         type: 'paragraph',
-        text: 'In high-end sartorial craft, true luxury lies in the microscopic details. While silhouette and fabric catch the eye from across a room, hardware is what holds the touch test when examined up close.'
+        text: 'Smart air fryers and smart ovens both claim to revolutionize the way you cook. Both connect to your phone. Both promise perfect results. So which deserves the precious real estate on your kitchen counter?',
       },
       {
         type: 'heading',
-        heading: 'The Alchemy of Fine Metallurgy'
+        heading: 'Speed vs. Versatility',
       },
       {
         type: 'paragraph',
-        text: 'Mass-produced accessories frequently rely on hollow aluminum or light alloy plating that chips within a single season. By contrast, investment-grade hardware is forged from solid brass, stainless steel, or palladium plating, offering tactile weight and anti-tarnish longevity.'
+        text: 'The core difference is simple: air fryers win on speed and simplicity; smart ovens win on versatility. If you cook small portions, love crispy textures, and want dinner done in under 20 minutes — a smart air fryer is your answer. If you bake, roast large cuts, and need precise multi-stage cook programs — a smart oven is the superior investment.',
       },
       {
-        type: 'blockquote',
-        text: 'When you feel weight in a buckle or hear a solid, resonant click in a bag lock, you are experiencing engineering designed to survive decades.',
-        quoteAuthor: 'Marcus Vance'
+        type: 'products',
       },
-      {
-        type: 'products'
-      }
-    ]
+    ],
   },
   {
     id: 'post-3',
-    slug: 'the-architecture-of-a-bold-lip',
-    category: 'TRENDY WEAR',
-    season: 'Fall',
-    title: 'The Architecture of a Bold Lip: Masterclass in Precision',
-    subtitle: 'From prep to lining and moisture locking: step-by-step editorial techniques for flawless lip statement.',
-    readTime: '3 min read',
-    publishedAt: 'August 5, 2026',
-    image: 'https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=900&q=80',
-    description: 'Precision, lining, and moisture control. Master the editorial technique behind timeless crimson and deep burgundy lip artistry.',
+    slug: 'best-knife-sets-for-home-chefs-2026',
+    category: 'PREP & COOKING TOOLS',
+    title: 'The Best Knife Sets for Home Chefs: A Cut Above the Rest',
+    subtitle: 'German steel versus Japanese precision — finding the perfect blade balance for your kitchen style.',
+    readTime: '6 min read',
+    publishedAt: 'August 10, 2026',
+    image: 'https://images.unsplash.com/photo-1593618998160-e34014e67546?auto=format&fit=crop&w=900&q=80',
+    description: 'A great knife transforms prep from a chore into a pleasure. We break down the best sets by steel type, handle design, and cooking style compatibility.',
     author: {
-      name: 'Elena Rostova',
-      role: 'Global Beauty & Skincare Specialist',
-      avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80',
-      bio: 'Elena is a beauty director and former runway makeup artist based in Paris with a passion for clean formulas.',
+      name: 'Marcus Chen',
+      role: 'Professional Chef & Culinary Instructor',
+      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80',
+      bio: 'Marcus trained in Lyon and Tokyo, and now teaches knife skills and kitchen fundamentals at culinary institutes.',
     },
     takeaways: [
-      'Exfoliation and deep hydration are essential prerequisites before applying high-pigment matte formulas.',
-      'Matching lip liner to your natural lip shade creates optical volume without unnatural border lines.',
-      'Blotting with fine tissue paper sets pigment for 12-hour transfer-resistant wear.'
+      'German steel knives (58 HRC) are more forgiving and durable for heavy-duty chopping and bone work.',
+      'Japanese blades (60-63 HRC) hold a finer edge longer but require more careful maintenance.',
+      'A quality 3-piece set (chef, paring, serrated) covers 90% of all kitchen prep tasks.',
     ],
-    tags: ['Beauty', 'Makeup', 'Editorial Lip', 'Skincare', 'Affiliate Essentials'],
+    tags: ['Knives', 'Kitchen Tools', 'Chef Essentials', 'Prep Tools', 'Affiliate Picks'],
     affiliateProducts: [
       {
         id: 'aff-6',
-        name: 'Velvet Matte Lipstick - Crimson Noir',
-        brand: 'Chanel Beauty',
-        price: '$45.00',
-        image: 'https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=600&q=80',
-        affiliateUrl: 'https://www.amazon.com/dp/B08XYZ1006?tag=ownfashion-20',
-        description: 'Highly pigmented botanical oil formula delivering intense color pay-off with comfortable 8h moisture.',
-        badge: 'Iconic Classic'
+        name: 'Wusthof Classic 7-Piece Knife Block Set',
+        brand: 'Wusthof',
+        price: '$449.95',
+        image: 'https://images.unsplash.com/photo-1593618998160-e34014e67546?auto=format&fit=crop&w=600&q=80',
+        affiliateUrl: 'https://www.amazon.com/dp/B08XYZ1006?tag=kitchengadgets-20',
+        description: 'High-carbon German steel forged knives with full tang and precision-edge technology for lasting sharpness.',
+        badge: 'Iconic Classic',
       },
       {
         id: 'aff-7',
-        name: 'Precision Waterproof Lip Definer',
-        brand: 'Charlotte Tilbury',
-        price: '$26.00',
-        image: 'https://images.unsplash.com/photo-1631729371254-42c2892f0e6e?auto=format&fit=crop&w=600&q=80',
-        affiliateUrl: 'https://www.amazon.com/dp/B08XYZ1007?tag=ownfashion-20',
-        description: 'Smooth gliding gel pencil that outlines and shapes lips with smudge-proof accuracy.',
-        badge: 'Must Have'
-      }
+        name: 'Shun Classic 6-Piece Knife Block Set',
+        brand: 'Shun',
+        price: '$549.95',
+        image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=600&q=80',
+        affiliateUrl: 'https://www.amazon.com/dp/B08XYZ1007?tag=kitchengadgets-20',
+        description: 'VG-MAX Japanese steel with Damascus cladding and ebony PakkaWood handles for an exceptional cutting experience.',
+        badge: 'Must Have',
+      },
     ],
     contentBlocks: [
       {
         type: 'paragraph',
-        text: 'A bold lip remains fashion’s most immediate accessory. In less than two minutes, a single coat of deep crimson or cool burgundy can transform an effortless white tee and denim jeans into a polished runway look.'
+        text: 'Ask any professional chef what single tool transformed their cooking, and almost unanimously the answer is a great knife. Precise, balanced, and razor-sharp, a quality knife elevates every single prep task from mindless drudgery into satisfying craft.',
       },
       {
         type: 'heading',
-        heading: 'Step 1: Prep and Prime'
+        heading: 'German Steel vs. Japanese Precision',
       },
       {
         type: 'paragraph',
-        text: 'Dry patches absorb pigment unevenly, leading to feathering along the lip border. Begin with a gentle sugar scrub followed by a hyaluronic lip serum. Allow five minutes for full absorption before applying pigment.'
+        text: 'The choice between German and Japanese steel comes down to your cooking habits. German knives are heavier, more robust, and incredibly forgiving. Japanese knives hold a frighteningly sharp edge for far longer but chip if used carelessly.',
       },
       {
-        type: 'products'
-      }
-    ]
+        type: 'blockquote',
+        text: 'The right knife is the one you will actually sharpen and maintain. An expensive Japanese blade neglected is far worse than a well-maintained German workhorse.',
+        quoteAuthor: 'Marcus Chen, Culinary Instructor',
+      },
+      {
+        type: 'products',
+      },
+    ],
   },
   {
     id: 'post-4',
-    slug: 'reading-list-april-edition',
-    category: 'SEASONAL COMFORT',
-    season: 'Spring',
-    title: 'Reading List: Essential Volumes on Fashion, Design & Architecture',
-    subtitle: 'Four foundational monographs and photo books to inspire your coffee table and aesthetic vision.',
-    readTime: '5 min read',
-    publishedAt: 'April 28, 2026',
-    image: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=900&q=80',
-    description: 'Essential books on architecture, mid-century fashion photography, and minimalist philosophy to enrich your coffee table and mind.',
+    slug: 'mandoline-slicers-guide-2026',
+    category: 'PREP & COOKING TOOLS',
+    title: 'Mandoline Slicers: The Prep Tool Professionals Swear By',
+    subtitle: 'From paper-thin gratins to uniform vegetable ribbons — why a mandoline is the most underrated tool in your kitchen.',
+    readTime: '4 min read',
+    publishedAt: 'August 5, 2026',
+    image: 'https://images.unsplash.com/photo-1608039829572-78524f79c4c7?auto=format&fit=crop&w=900&q=80',
+    description: 'A mandoline slicer delivers the uniform, paper-thin cuts that transform ordinary dishes into visually stunning, perfectly cooked masterpieces.',
     author: {
-      name: 'Claire DeWitt',
-      role: 'Culture & Arts Contributor',
-      avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80',
-      bio: 'Claire curates rare books, photography archives, and architectural studies for independent art journals.',
+      name: 'Priya Nair',
+      role: 'Culinary Writer & Product Tester',
+      avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80',
+      bio: 'Priya reviews kitchen tools and writes about food science, technique, and home cooking improvement.',
     },
     takeaways: [
-      'Visual books provide tactile inspiration far beyond digital screen fatigue.',
-      'Studying mid-century architectural geometry sharpens your understanding of fashion silhouettes.',
-      'Curated reading lists make meaningful, timeless gifts for design enthusiasts.'
+      'Adjustable thickness settings (0.5-9mm) give you professional control over every cut.',
+      'Ceramic blades stay sharper longer than stainless steel and are rust-resistant.',
+      'Always use the hand guard — mandoline injuries are the most common kitchen accidents among home cooks.',
     ],
-    tags: ['Books', 'Architecture', 'Design Curation', 'Culture', 'Affiliate Books'],
+    tags: ['Mandoline', 'Prep Tools', 'Slicing', 'Kitchen Safety', 'Affiliate Essentials'],
     affiliateProducts: [
       {
         id: 'aff-8',
-        name: 'The Philosophy of Minimalist Living (Hardcover)',
-        brand: 'Taschen Publishing',
-        price: '$65.00',
-        image: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=600&q=80',
-        affiliateUrl: 'https://www.amazon.com/dp/B08XYZ1008?tag=ownfashion-20',
-        description: 'A visual archive spanning 300 pages of minimalist home design, fashion, and art curation.',
-        badge: 'Recommended'
-      }
+        name: 'Kyocera Adjustable Mandoline Slicer',
+        brand: 'Kyocera',
+        price: '$49.99',
+        image: 'https://images.unsplash.com/photo-1608039829572-78524f79c4c7?auto=format&fit=crop&w=600&q=80',
+        affiliateUrl: 'https://www.amazon.com/dp/B08XYZ1008?tag=kitchengadgets-20',
+        description: 'Advanced ceramic blade with 3 thickness settings, safety hand guard, and non-slip base for stability.',
+        badge: 'Recommended',
+      },
     ],
     contentBlocks: [
       {
         type: 'paragraph',
-        text: 'In an era dominated by endless algorithm feeds, setting aside time for tactile, beautifully bound print books is a quiet luxury. This month, we highlight four monographs that delve into the intersections of fashion, geometry, and space.'
+        text: 'There is a reason professional kitchens rarely rely on knife skills alone for repetitive slicing tasks. Uniformity matters for both even cooking times and visual presentation. Enter the mandoline slicer: compact, devastatingly efficient, and capable of transforming a raw potato into forty paper-thin slices in under thirty seconds.',
       },
       {
-        type: 'products'
-      }
-    ]
+        type: 'products',
+      },
+    ],
   },
   {
     id: 'post-5',
-    slug: 'embracing-the-new-pastels',
-    category: 'SEASONAL COMFORT',
-    season: 'Spring',
-    title: 'Embracing the New Pastels: Soft Tones for Modern Wardrobes',
-    subtitle: 'Reimagining sage green, pale lavender, and buttery yellow into sharp, structured outfits.',
+    slug: 'best-cast-iron-skillets-2026',
+    category: 'PREP & COOKING TOOLS',
+    title: 'Cast Iron Skillets: The One Pan That Does Everything Better',
+    subtitle: 'Sear, bake, fry, and serve — why cast iron remains the ultimate multi-purpose cooking tool.',
     readTime: '5 min read',
-    publishedAt: 'May 12, 2026',
-    image: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=900&q=80',
-    description: 'Explore how muted pastel tones are moving away from hyper-feminine stereotypes into tailored blazers, trousers, and trench coats.',
+    publishedAt: 'July 28, 2026',
+    image: 'https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=900&q=80',
+    description: 'Cast iron delivers superior heat retention, natural non-stick seasoning, and the ability to move seamlessly from stovetop to oven. We tested the top brands.',
     author: {
-      name: 'Sophia Laurent',
-      role: 'Senior Fashion Editor & Stylist',
+      name: 'Marcus Chen',
+      role: 'Professional Chef & Culinary Instructor',
       avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80',
-      bio: 'Sophia covers runway trends and seasonal palette movements across European fashion houses.',
+      bio: 'Marcus has cooked on cast iron for over 20 years and teaches pan maintenance as part of his culinary curriculum.',
     },
     takeaways: [
-      'Pair muted pastels with rich neutrals like espresso brown or slate grey for contrast.',
-      'Structured suiting brings modern edge to soft pastel hues.'
+      'Pre-seasoned cast iron from Lodge or Field Company is ready to use immediately and improves with each cook.',
+      'Cast iron retains heat 3x longer than stainless steel — ideal for achieving restaurant-quality sears.',
+      'With proper care, a cast iron skillet will outlast every other piece of cookware in your kitchen.',
     ],
-    tags: ['Pastels', 'Spring Fashion', 'Color Palette', 'Suiting', 'Affiliate Picks'],
+    tags: ['Cast Iron', 'Cookware', 'Skillets', 'Kitchen Essentials', 'Affiliate Picks'],
     affiliateProducts: [
       {
         id: 'aff-9',
-        name: 'Tailored Sage Green Linen Blazer',
-        brand: 'Theory',
-        price: '$395.00',
-        image: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=600&q=80',
-        affiliateUrl: 'https://www.amazon.com/dp/B08XYZ1009?tag=ownfashion-20',
-        description: 'Single-breasted linen blazer cut with sharp lapels and lightweight interior lining.',
-        badge: 'Spring Favorite'
-      }
+        name: 'Lodge Pre-Seasoned 12" Cast Iron Skillet',
+        brand: 'Lodge',
+        price: '$39.90',
+        image: 'https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=600&q=80',
+        affiliateUrl: 'https://www.amazon.com/dp/B00006JSUA?tag=kitchengadgets-20',
+        description: 'American-made pre-seasoned cast iron with dual assist handles, compatible with all heat sources including induction.',
+        badge: 'Spring Favorite',
+      },
     ],
     contentBlocks: [
       {
         type: 'paragraph',
-        text: 'Forget sugary sweet cotton candy hues. This season’s pastel palette is grounded in botanical realism: dusty olive, pale pistachio, chalky lilac, and warm buttermilk.'
+        text: 'In an age of cutting-edge non-stick coatings and precision ceramic cookware, cast iron remains stubbornly — and rightfully — dominant. No other pan delivers the combination of extreme heat retention, natural non-stick surface, oven compatibility, and sheer longevity that cast iron offers.',
       },
       {
-        type: 'products'
-      }
-    ]
+        type: 'products',
+      },
+    ],
   },
   {
     id: 'post-6',
-    slug: 'deconstructing-the-canadian-tuxedo',
-    category: 'TRENDY WEAR',
-    season: 'Summer',
-    title: 'Deconstructing the Canadian Tuxedo: Double Denim Reimagined',
-    subtitle: 'From dark raw indigo washes to tailored denim blazers, elevated denim-on-denim styling.',
-    readTime: '6 min read',
-    publishedAt: 'June 4, 2026',
-    image: 'https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=900&q=80',
-    description: 'Double denim is no longer casual streetwear. Discover how luxury houses refine raw indigo denim into red-carpet worthy ensembles.',
+    slug: 'kitchen-organization-containers-guide',
+    category: 'STORAGE & ORGANIZATION',
+    title: 'The Best Airtight Containers for a Perfectly Organized Pantry',
+    subtitle: 'Glass vs. plastic, stackable vs. modular — the definitive guide to pantry container systems that actually work.',
+    readTime: '5 min read',
+    publishedAt: 'July 20, 2026',
+    image: 'https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?auto=format&fit=crop&w=900&q=80',
+    description: 'A well-organized pantry starts with the right containers. We compare the top airtight systems for dry goods, spices, and bulk storage.',
     author: {
-      name: 'Marcus Vance',
-      role: 'Accessories & Fine Goods Curator',
-      avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80',
-      bio: 'Marcus analyzes textiles, denim weaving, and structural wardrobe elements.',
+      name: 'Claire Ashford',
+      role: 'Home Organization Specialist',
+      avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80',
+      bio: 'Claire specializes in kitchen systems, pantry organization, and sustainable food storage for modern households.',
     },
     takeaways: [
-      'Unwashed selvedge indigo provides clean lines suitable for smart-casual dress codes.',
-      'Mix denim weights: heavy 14oz jeans with a lightweight denim chambray button-down.'
+      'Airtight seals extend the shelf life of dry goods by up to 2x compared to original packaging.',
+      'Uniform, square containers maximize shelf space by up to 30% compared to round alternatives.',
+      'Labels and a consistent sizing system are the two most impactful changes you can make to pantry organization.',
     ],
-    tags: ['Denim', 'Canadian Tuxedo', 'Indigo', 'Casual Chic', 'Affiliate Staples'],
+    tags: ['Pantry', 'Organization', 'Food Storage', 'Containers', 'Affiliate Picks'],
     affiliateProducts: [
       {
         id: 'aff-10',
-        name: 'Japanese Selvedge High-Rise Straight Jeans',
-        brand: 'AGOLDE',
-        price: '$228.00',
-        image: 'https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=600&q=80',
-        affiliateUrl: 'https://www.amazon.com/dp/B08XYZ1010?tag=ownfashion-20',
-        description: 'Authentic 100% organic cotton selvedge denim woven on traditional vintage looms.',
-        badge: 'Top Rated'
-      }
+        name: 'OXO Good Grips POP Container Set (10-Piece)',
+        brand: 'OXO',
+        price: '$99.99',
+        image: 'https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?auto=format&fit=crop&w=600&q=80',
+        affiliateUrl: 'https://www.amazon.com/dp/B08XYZ1010?tag=kitchengadgets-20',
+        description: 'BPA-free airtight containers with one-push button seal, stackable design, and clear walls for easy identification.',
+        badge: 'Top Rated',
+      },
     ],
     contentBlocks: [
       {
         type: 'paragraph',
-        text: 'Once considered a controversial fashion choice, the double denim look—affectionately termed the Canadian Tuxedo—has earned permanent residence in high fashion archives.'
+        text: 'The difference between a chaotic pantry and a calm, functional one almost always comes down to containers. Uniform, airtight containers transform a jumble of half-open bags and mismatched packets into a system that is easy to read, restock, and maintain.',
       },
       {
-        type: 'products'
-      }
-    ]
+        type: 'heading',
+        heading: 'Airtight Seals: Why They Matter More Than You Think',
+      },
+      {
+        type: 'paragraph',
+        text: 'Exposure to air is the primary cause of flavor degradation and premature spoilage in dry pantry goods. A proper airtight seal reduces oxidation and keeps items like coffee, flour, and spices fresh significantly longer.',
+      },
+      {
+        type: 'products',
+      },
+    ],
   },
   {
     id: 'post-7',
-    slug: 'textures-of-the-night',
-    category: 'TRENDY WEAR',
-    season: 'Winter',
-    title: 'Textures of the Night: Velvet, Silk & Metallic Weaves',
-    subtitle: 'Crafting dramatic evening wear ensembles with rich tactile contrast.',
-    readTime: '4 min read',
-    publishedAt: 'July 18, 2026',
-    image: 'https://images.unsplash.com/photo-1506629082955-511b1aa562c8?auto=format&fit=crop&w=900&q=80',
-    description: 'Delve into the sumptuous tactile textures defining nocturnal glamor: silk satin, crushed velvet, and shimmering metallic lamé.',
+    slug: 'fridge-organization-system-2026',
+    category: 'STORAGE & ORGANIZATION',
+    title: 'Refrigerator Organization Systems That Reduce Waste and Save Money',
+    subtitle: 'How the right bins, lazy Susans, and produce drawers can cut your weekly food waste in half.',
+    readTime: '6 min read',
+    publishedAt: 'July 10, 2026',
+    image: 'https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?auto=format&fit=crop&w=900&q=80',
+    description: 'Most households waste 30% of groceries due to poor fridge organization. These systems and gadgets fix that permanently.',
     author: {
-      name: 'Claire DeWitt',
-      role: 'Culture & Arts Contributor',
+      name: 'Claire Ashford',
+      role: 'Home Organization Specialist',
       avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80',
-      bio: 'Claire explores night culture, evening fashion, and haute couture archives.',
+      bio: 'Claire writes about sustainable kitchen organization and reducing household food waste through smart systems.',
     },
     takeaways: [
-      'Layer matte velvet with high-shine silk satin to create visual depth in dark outfits.',
-      'Minimalist gold jewelry balances rich metallic textures.'
+      'Clear, stackable fridge bins make every item visible — the single most effective way to reduce forgotten and wasted food.',
+      'Dedicated produce drawers with humidity control extend the life of greens by up to 5 days.',
+      'A door-mount egg holder and condiment shelf free up an entire shelf for meal-prep containers.',
     ],
-    tags: ['Eveningwear', 'Silk', 'Velvet', 'Night Outfits', 'Affiliate Glam'],
+    tags: ['Fridge Organization', 'Food Storage', 'Zero Waste', 'Kitchen Systems', 'Affiliate Picks'],
     affiliateProducts: [
       {
         id: 'aff-11',
-        name: 'Silk Bias-Cut Slip Dress in Onyx',
-        brand: 'Nili Lotan',
-        price: '$595.00',
-        image: 'https://images.unsplash.com/photo-1506629082955-511b1aa562c8?auto=format&fit=crop&w=600&q=80',
-        affiliateUrl: 'https://www.amazon.com/dp/B08XYZ1011?tag=ownfashion-20',
-        description: '100% heavy silk crepe back satin tailored with delicate adjustable spaghetti straps.',
-        badge: 'Evening Essential'
-      }
+        name: 'mDesign Fridge Organizer Bin Set (8-Piece)',
+        brand: 'mDesign',
+        price: '$44.99',
+        image: 'https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?auto=format&fit=crop&w=600&q=80',
+        affiliateUrl: 'https://www.amazon.com/dp/B08XYZ1011?tag=kitchengadgets-20',
+        description: 'Crystal-clear BPA-free bins in 4 sizes, designed to stack and slide, with built-in handles for easy pull-out access.',
+        badge: 'Top Rated',
+      },
     ],
     contentBlocks: [
       {
         type: 'paragraph',
-        text: 'When evening falls, lighting shifts from natural warmth to ambient candle glow and moody city lights. Clothing must respond in kind through tactile depth and light-reflecting surfaces.'
+        text: 'The average household throws away between $1,500 and $2,000 worth of food every year. Most of that waste happens not because people buy too much, but because they cannot see what they already have. A properly organized refrigerator with clear, designated zones is the single most impactful kitchen change you can make.',
       },
       {
-        type: 'products'
-      }
-    ]
-  }
+        type: 'heading',
+        heading: 'Zone-Based Organization: The System That Works',
+      },
+      {
+        type: 'paragraph',
+        text: 'Divide your fridge into distinct zones: upper shelves for ready-to-eat items; middle shelves for deli meats and cheeses; lower shelves for raw meat; crisper drawers for produce at optimal humidity. Use matching clear bins so every item is instantly visible.',
+      },
+      {
+        type: 'products',
+      },
+    ],
+  },
 ];
 
 export function getPostBySlug(slug: string): Post | undefined {

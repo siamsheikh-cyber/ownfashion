@@ -140,13 +140,13 @@ export default function SeasonalPicks() {
             className="text-secondary text-[11px] uppercase tracking-[0.2em] font-semibold block mb-1"
             style={{ fontFamily: "Hanken Grotesk, sans-serif" }}
           >
-            Curated Wardrobe
+            Essential Kitchen Gadgets &amp; Tools
           </span>
           <h2
             className="text-primary italic text-[26px] sm:text-[30px] md:text-[34px] leading-tight"
             style={{ fontFamily: "Georgia, serif", fontWeight: 400 }}
           >
-            Seasonal Essentials &amp; Comfort Fits
+            Discover Top-Rated Kitchen Innovations &amp; Daily Cooking Essentials
           </h2>
         </div>
 

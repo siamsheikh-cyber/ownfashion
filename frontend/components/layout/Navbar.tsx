@@ -49,9 +49,9 @@ export default function Navbar() {
         <div className="flex-shrink-0">
           <Link href="/" onClick={() => setMobileMenuOpen(false)}>
             <img
-              src="/images/ownfashion.png"
-              alt="ownfashion"
-              className="w-[140px] sm:w-[170px] md:w-[200px] h-auto object-contain cursor-pointer transition-all duration-300"
+              src="/images/own-kitchen-gadgets.png"
+              alt="own-kitchen-gadgets"
+              className="w-[50px] sm:w-[200px] md:w-[280px] h-[110px] object-contain cursor-pointer transition-all duration-300"
             />
           </Link>
         </div>
