@@ -33,9 +33,9 @@ export default function Navbar() {
   }, [pathname]);
 
   return (
-    <nav className="bg-[#F2EEE8] backdrop-blur-md w-full top-0 sticky border-b border-primary/10 z-50 transition-all ease-in-out duration-300">
+    <nav className="bg-[#FFFFFF] backdrop-blur-md w-full top-0 sticky border-b border-primary/10 z-50 transition-all ease-in-out duration-300">
       {/* Top Announcement Bar - Amazon Affiliate Disclosure */}
-      <div className="bg-[#DFD8C8] text-primary/80 border-b border-primary/10 py-1.5 sm:py-2 px-4 text-center">
+      <div className="bg-[#F2EEE8] text-primary/80 border-b border-primary/10 py-1.5 sm:py-2 px-4 text-center">
         <p
           className="text-[11px] sm:text-xs tracking-wider font-medium"
           style={{ fontFamily: "Hanken Grotesk, sans-serif", letterSpacing: "0.08em" }}
@@ -51,7 +51,7 @@ export default function Navbar() {
             <img
               src="/images/own-kitchen-gadgets.png"
               alt="own-kitchen-gadgets"
-              className="w-[50px] sm:w-[200px] md:w-[280px] h-[110px] object-contain cursor-pointer transition-all duration-300"
+              className="w-[50px] sm:w-[200px] md:w-[280px] h-[90px] object-contain cursor-pointer transition-all duration-300"
             />
           </Link>
         </div>

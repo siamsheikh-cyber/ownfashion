@@ -96,7 +96,7 @@ export default function AdminSettingsPage() {
             </label>
             <input
               type="text"
-              defaultValue="ownfashion-20"
+              defaultValue="kitchengadgets-20"
               disabled
               style={{
                 width: '100%',
@@ -130,7 +130,7 @@ export default function AdminSettingsPage() {
             </label>
             <input
               type="text"
-              defaultValue="TRENDY WEAR"
+              defaultValue="Smart Gadgets"
               disabled
               style={{
                 width: '100%',

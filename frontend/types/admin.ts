@@ -1,7 +1,5 @@
 import { Author, AffiliateProduct, ContentBlock } from './index';
 
-export type BlogSeason = 'SPRING' | 'SUMMER' | 'FALL' | 'WINTER' | 'ALL' | string;
-
 export interface FeaturedProduct {
   imageUrl: string;
   amazonUrl: string;
@@ -12,7 +10,6 @@ export interface AdminBlogPost {
   title: string;
   slug: string;
   category: string;
-  season?: 'SPRING' | 'SUMMER' | 'FALL' | 'WINTER' | string;
   date: string;
   excerpt: string;
   content: string;

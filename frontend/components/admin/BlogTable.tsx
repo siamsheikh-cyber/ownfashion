@@ -206,7 +206,7 @@ export default function BlogTable({ posts, onDelete }: BlogTableProps) {
               </div>
             </div>
 
-            {/* Category & Season */}
+            {/* Category */}
             <div style={{ padding: '12px 8px', display: 'flex', flexDirection: 'column', gap: '3px', alignItems: 'flex-start' }}>
               <span
                 style={{
@@ -230,21 +230,6 @@ export default function BlogTable({ posts, onDelete }: BlogTableProps) {
               >
                 {truncate(post.category, 16)}
               </span>
-              {post.season && (
-                <span
-                  style={{
-                    color: '#8b949e',
-                    fontFamily: 'Inter, sans-serif',
-                    fontSize: '10px',
-                    fontWeight: 500,
-                    letterSpacing: '0.03em',
-                    textTransform: 'uppercase',
-                    opacity: 0.8,
-                  }}
-                >
-                  {post.season}
-                </span>
-              )}
             </div>
 
             {/* Date */}

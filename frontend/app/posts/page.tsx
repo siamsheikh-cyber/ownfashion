@@ -13,11 +13,11 @@ export default function PostsArchivePage() {
 
   // Dynamically compute unique categories from store, ensuring default presets are always present
   const categories = useMemo(() => {
-    const base = ["ALL", "SMART GADGETS", "PREP & COOKING TOOLS", "STORAGE & ORGANIZATION"];
+    const base = ["ALL", "PREP & COOKING TOOLS", "SMART GADGETS", "STORAGE & ORGANIZATION"];
     const extra = allPosts
       .map((p) => (p.category || "").trim().toUpperCase())
       .filter((cat) => cat && !base.includes(cat));
-    return [...base, ...Array.from(new Set(extra))];
+    return Array.from(new Set([...base, ...extra]));
   }, [allPosts]);
 
 

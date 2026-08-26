@@ -1,5 +1,6 @@
 "use client";
 
+import { useMemo } from "react";
 import Link from "next/link";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -80,7 +81,21 @@ export default function PostDetailPage({ params }: PageProps) {
     });
   };
 
-  /* ─── Build structured content or render HTML content ───────── */
+  /* ─── Format post.content for dynamic HTML/markdown rendering ─── */
+  const formattedHtml = useMemo(() => {
+    if (!post.content) return "";
+    // If content contains HTML tags, render as is
+    if (/<[a-z][\s\S]*>/i.test(post.content)) {
+      return post.content;
+    }
+    // Otherwise wrap paragraphs and convert newlines
+    return post.content
+      .split(/\n\s*\n/)
+      .map((p) => `<p>${p.replace(/\n/g, "<br />")}</p>`)
+      .join("");
+  }, [post.content]);
+
+  /* ─── Fallback structured sections if post.content is empty ─────── */
   const contentBlocks = post.contentBlocks ?? [];
   const affiliateProducts = post.affiliateProducts ?? [];
 
@@ -106,7 +121,6 @@ export default function PostDetailPage({ params }: PageProps) {
   const openingBlock = contentBlocks.find((b) => b.type === "paragraph");
   const openingText = openingBlock?.text ?? post.excerpt ?? "";
   const hasStructuredSections = sections.length > 0;
-  const hasHtmlContent = Boolean(post.content && !hasStructuredSections);
 
   return (
     <div className="bg-background text-on-background min-h-screen flex flex-col overflow-x-hidden">
@@ -122,7 +136,7 @@ export default function PostDetailPage({ params }: PageProps) {
 
           <span>
             <strong className="not-italic font-semibold text-primary"></strong>{" "}
-            This post contains affiliate links. We may earn a small commission at no extra cost to you.
+            This post contains amazon affiliate links. We may earn a small commission at no extra cost to you.
           </span>
         </div>
 
@@ -133,8 +147,6 @@ export default function PostDetailPage({ params }: PageProps) {
             style={{ fontFamily: "Hanken Grotesk, sans-serif", letterSpacing: "0.1em" }}
           >
             <span className="text-secondary font-semibold">{post.category}</span>
-            <span className="text-on-surface-variant/40 font-bold">•</span>
-            <span className="text-secondary font-semibold">{(post.season || "ALL").toUpperCase()}</span>
             <span className="text-on-surface-variant/40 font-bold">•</span>
             <span className="text-on-surface-variant">{formatDate(post.date)}</span>
           </div>
@@ -173,59 +185,60 @@ export default function PostDetailPage({ params }: PageProps) {
 
         {/* ── Editorial Content ─────────────────────────────────────── */}
         <article className="mb-14">
-          {/* Opening paragraph */}
-          {openingText && (
-            <p
-              className="text-lg md:text-xl leading-relaxed text-on-surface mb-10 first-letter:float-left first-letter:text-6xl first-letter:pr-3 first-letter:font-serif first-letter:text-primary"
-              style={{ fontFamily: "Literata, serif" }}
-            >
-              {openingText}
-            </p>
-          )}
-
-          {/* Structured Sections (if available from contentBlocks) */}
-          {hasStructuredSections &&
-            sections.map((section, idx) => (
-              <div key={idx} className="mb-10">
-                <h2
-                  className="text-primary italic mb-4"
-                  style={{
-                    fontFamily: "Georgia, serif",
-                    fontSize: "clamp(20px, 2.5vw, 28px)",
-                    fontWeight: 400,
-                  }}
-                >
-                  {section.heading}
-                </h2>
-                {section.text && (
-                  <p
-                    className="text-lg leading-relaxed text-on-surface"
-                    style={{ fontFamily: "Literata, serif" }}
-                  >
-                    {section.text}{" "}
-                    {section.product && (
-                      <a
-                        href={section.product.affiliateUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-secondary font-semibold underline-offset-2 underline hover:text-primary transition-colors"
-                        style={{ fontFamily: "Hanken Grotesk, sans-serif", fontSize: "0.85em" }}
-                      >
-                        See Price →
-                      </a>
-                    )}
-                  </p>
-                )}
-              </div>
-            ))}
-
-          {/* Custom HTML/Markdown Content from Admin */}
-          {hasHtmlContent && (
+          {formattedHtml ? (
+            /* Render dynamic HTML/content from post.content */
             <div
               className="editorial-html-body text-lg leading-relaxed text-on-surface space-y-6"
               style={{ fontFamily: "Literata, serif" }}
-              dangerouslySetInnerHTML={{ __html: post.content }}
+              dangerouslySetInnerHTML={{ __html: formattedHtml }}
             />
+          ) : (
+            /* Fallback to structured sections / excerpt if content is empty */
+            <>
+              {openingText && (
+                <p
+                  className="text-lg md:text-xl leading-relaxed text-on-surface mb-10 first-letter:float-left first-letter:text-6xl first-letter:pr-3 first-letter:font-serif first-letter:text-primary"
+                  style={{ fontFamily: "Literata, serif" }}
+                >
+                  {openingText}
+                </p>
+              )}
+
+              {hasStructuredSections &&
+                sections.map((section, idx) => (
+                  <div key={idx} className="mb-10">
+                    <h2
+                      className="text-primary italic mb-4"
+                      style={{
+                        fontFamily: "Georgia, serif",
+                        fontSize: "clamp(20px, 2.5vw, 28px)",
+                        fontWeight: 400,
+                      }}
+                    >
+                      {section.heading}
+                    </h2>
+                    {section.text && (
+                      <p
+                        className="text-lg leading-relaxed text-on-surface"
+                        style={{ fontFamily: "Literata, serif" }}
+                      >
+                        {section.text}{" "}
+                        {section.product && (
+                          <a
+                            href={section.product.affiliateUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-secondary font-semibold underline-offset-2 underline hover:text-primary transition-colors"
+                            style={{ fontFamily: "Hanken Grotesk, sans-serif", fontSize: "0.85em" }}
+                          >
+                            See Price →
+                          </a>
+                        )}
+                      </p>
+                    )}
+                  </div>
+                ))}
+            </>
           )}
         </article>
 
@@ -304,89 +317,6 @@ export default function PostDetailPage({ params }: PageProps) {
         )}
 
         {/* ── Shop the Look / Affiliate Products ────────────────────── */}
-        {affiliateProducts.length > 0 ? (
-          <section className="mb-14">
-            <h2
-              className="text-primary italic mb-6"
-              style={{
-                fontFamily: "Georgia, serif",
-                fontSize: "clamp(22px, 3vw, 30px)",
-                fontWeight: 400,
-              }}
-            >
-              Shop the Look
-            </h2>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-              {affiliateProducts.map((prod) => (
-                <a
-                  key={prod.id}
-                  href={prod.affiliateUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group relative block overflow-hidden bg-surface-container"
-                  style={{ aspectRatio: "3/4" }}
-                  aria-label={`See Price on Amazon: ${prod.name}`}
-                >
-                  {/* Product Image */}
-                  <img
-                    src={prod.image}
-                    alt={prod.name}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-
-                  {/* Badge */}
-                  {prod.badge && (
-                    <span
-                      className="absolute top-3 left-3 bg-primary text-white text-[10px] uppercase tracking-widest px-2 py-1 z-10"
-                      style={{ fontFamily: "Hanken Grotesk, sans-serif" }}
-                    >
-                      {prod.badge}
-                    </span>
-                  )}
-
-                  {/* Hover overlay */}
-                  <div className="absolute inset-0 bg-primary/80 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <span
-                      className="text-white text-xs uppercase tracking-widest font-semibold mb-1"
-                      style={{ fontFamily: "Hanken Grotesk, sans-serif" }}
-                    >
-                      See Price on Amazon
-                    </span>
-                    <span
-                      className="material-symbols-outlined text-white text-2xl"
-                      style={{ fontVariationSettings: '"FILL" 0' }}
-                    >
-                      open_in_new
-                    </span>
-                  </div>
-                </a>
-              ))}
-            </div>
-          </section>
-        ) : post.amazonAffiliateUrl ? (
-          <section className="mb-14 p-6 bg-surface border border-primary/10 flex flex-col sm:flex-row items-center justify-between gap-6">
-            <div>
-
-              <h3
-                className="text-primary italic text-xl mb-1"
-                style={{ fontFamily: "Georgia, serif" }}
-              >
-                Shop Featured Products from This Edit
-              </h3>
-
-            </div>
-            <a
-              href={post.amazonAffiliateUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-6 py-3 bg-[#FFA41C] hover:bg-[#FF6200] transition-colors text-white text-xs uppercase tracking-widest font-semibold whitespace-nowrap inline-flex items-center gap-2"
-              style={{ fontFamily: "Hanken Grotesk, sans-serif" }}
-            >
-              See on Amazon <span className="text-sm">↗</span>
-            </a>
-          </section>
-        ) : null}
 
         {/* ── Related Posts ─────────────────────────────────────────── */}
         {relatedPosts.length > 0 && (

@@ -12,14 +12,16 @@ interface BlogFormProps {
   isSubmitting?: boolean;
 }
 
-const CATEGORIES = ['SEASONAL COMFORT', 'TRENDY WEAR', 'EDITORIAL', 'STYLE GUIDE', 'SHOPPING EDIT'];
-const SEASONS = ['SPRING', 'SUMMER', 'FALL', 'WINTER'];
+const CATEGORIES = [
+  'PREP & COOKING TOOLS',
+  'SMART GADGETS',
+  'STORAGE & ORGANIZATION',
+];
 
 interface FormData {
   title: string;
   slug: string;
   category: string;
-  season: string;
   date: string;
   excerpt: string;
   content: string;
@@ -33,7 +35,6 @@ interface FormErrors {
   title?: string;
   slug?: string;
   category?: string;
-  season?: string;
   date?: string;
   excerpt?: string;
   content?: string;
@@ -78,8 +79,7 @@ export default function BlogForm({ mode, initialData, onSubmit, isSubmitting }: 
   const [form, setForm] = useState<FormData>({
     title: initialData?.title || '',
     slug: initialData?.slug || '',
-    category: initialData?.category || CATEGORIES[0],
-    season: (initialData?.season || 'FALL').toUpperCase(),
+    category: CATEGORIES.find((c) => c.toUpperCase() === (initialData?.category || '').toUpperCase()) || CATEGORIES[0],
     date: initialData?.date || today,
     excerpt: initialData?.excerpt || '',
     content: initialData?.content || '',
@@ -114,7 +114,6 @@ export default function BlogForm({ mode, initialData, onSubmit, isSubmitting }: 
     if (!form.title.trim()) e.title = 'Title is required.';
     if (!form.slug.trim()) e.slug = 'Slug is required.';
     if (!form.category) e.category = 'Category is required.';
-    if (!form.season) e.season = 'Season is required.';
     if (!form.date) e.date = 'Date is required.';
     if (!form.excerpt.trim()) e.excerpt = 'Excerpt is required.';
     if (!form.content.trim()) e.content = 'Content is required.';
@@ -430,35 +429,10 @@ export default function BlogForm({ mode, initialData, onSubmit, isSubmitting }: 
                   }}
                 >
                   {CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
-                  <option value="OTHER">OTHER</option>
                 </select>
                 <span style={{ position: 'absolute', right: '12px', top: '50%', transform: 'translateY(-50%)', color: '#8b949e', pointerEvents: 'none', fontSize: '12px' }}>▾</span>
               </div>
               {errors.category && <p style={errorStyle}>{errors.category}</p>}
-            </div>
-
-            {/* Season */}
-            <div style={{ marginBottom: '16px' }}>
-              <label style={labelStyle} htmlFor="bf-season">Season *</label>
-              <div style={{ position: 'relative' }}>
-                <select
-                  id="bf-season"
-                  value={form.season}
-                  onChange={(e) => set('season', e.target.value)}
-                  onFocus={fieldFocus}
-                  onBlur={fieldBlur}
-                  style={{
-                    ...inputStyle,
-                    appearance: 'none',
-                    cursor: 'pointer',
-                    borderColor: errors.season ? '#ef4444' : '#30363d',
-                  }}
-                >
-                  {SEASONS.map((s) => <option key={s} value={s}>{s}</option>)}
-                </select>
-                <span style={{ position: 'absolute', right: '12px', top: '50%', transform: 'translateY(-50%)', color: '#8b949e', pointerEvents: 'none', fontSize: '12px' }}>▾</span>
-              </div>
-              {errors.season && <p style={errorStyle}>{errors.season}</p>}
             </div>
 
             {/* Date */}

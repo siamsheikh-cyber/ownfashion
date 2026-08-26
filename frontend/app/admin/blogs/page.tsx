@@ -1,11 +1,18 @@
 'use client';
 
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback, useEffect, useMemo } from 'react';
 import Link from 'next/link';
 import { AdminBlogPost } from '@/types/admin';
 import { loadPosts, deletePost } from '@/lib/adminStore';
 import { useToast } from '@/components/admin/ToastProvider';
 import BlogTable from '@/components/admin/BlogTable';
+
+const STATIC_CATEGORIES = [
+  'ALL',
+  'PREP & COOKING TOOLS',
+  'SMART GADGETS',
+  'STORAGE & ORGANIZATION',
+];
 
 export default function AdminBlogsPage() {
   const { showToast } = useToast();
@@ -26,11 +33,18 @@ export default function AdminBlogsPage() {
     showToast(`"${post?.title || 'Post'}" deleted successfully.`, 'success');
   }, [posts, showToast]);
 
-  // Collect unique categories from posts
-  const categories = ['ALL', ...Array.from(new Set(posts.map((p) => p.category)))];
+  // Collect unique and deduplicated categories from posts and static list
+  const categories = useMemo(() => {
+    const postCategories = posts
+      .map((p) => (p.category || '').trim().toUpperCase())
+      .filter((cat) => Boolean(cat) && !STATIC_CATEGORIES.includes(cat));
+    return Array.from(new Set([...STATIC_CATEGORIES, ...postCategories]));
+  }, [posts]);
 
   const filteredPosts = posts.filter((p) => {
-    const matchesCat = categoryFilter === 'ALL' || p.category === categoryFilter;
+    const postCategory = (p.category || '').trim().toUpperCase();
+    const currentFilter = categoryFilter.trim().toUpperCase();
+    const matchesCat = currentFilter === 'ALL' || postCategory === currentFilter;
     const q = search.toLowerCase();
     const matchesSearch = !q || p.title.toLowerCase().includes(q) || p.slug.toLowerCase().includes(q) || p.excerpt.toLowerCase().includes(q);
     return matchesCat && matchesSearch;
@@ -185,30 +199,33 @@ export default function AdminBlogsPage() {
 
         {/* Category chips */}
         <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setCategoryFilter(cat)}
-              style={{
-                padding: '7px 14px',
-                borderRadius: '6px',
-                border: '1px solid',
-                borderColor: categoryFilter === cat ? '#3b82f6' : '#30363d',
-                background: categoryFilter === cat ? 'rgba(59,130,246,0.12)' : 'transparent',
-                color: categoryFilter === cat ? '#60a5fa' : '#8b949e',
-                fontFamily: 'Inter, sans-serif',
-                fontSize: '11px',
-                fontWeight: 600,
-                letterSpacing: '0.04em',
-                textTransform: 'uppercase',
-                cursor: 'pointer',
-                transition: 'all 0.15s',
-                whiteSpace: 'nowrap',
-              }}
-            >
-              {cat}
-            </button>
-          ))}
+          {categories.map((cat) => {
+            const isActive = categoryFilter.trim().toUpperCase() === cat.trim().toUpperCase();
+            return (
+              <button
+                key={cat}
+                onClick={() => setCategoryFilter(cat)}
+                style={{
+                  padding: '7px 14px',
+                  borderRadius: '6px',
+                  border: '1px solid',
+                  borderColor: isActive ? '#3b82f6' : '#30363d',
+                  background: isActive ? 'rgba(59,130,246,0.12)' : 'transparent',
+                  color: isActive ? '#60a5fa' : '#8b949e',
+                  fontFamily: 'Inter, sans-serif',
+                  fontSize: '11px',
+                  fontWeight: 600,
+                  letterSpacing: '0.04em',
+                  textTransform: 'uppercase',
+                  cursor: 'pointer',
+                  transition: 'all 0.15s',
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                {cat}
+              </button>
+            );
+          })}
         </div>
 
         {/* Result count */}

@@ -123,7 +123,12 @@ export function updatePost(id: string, updates: Partial<Omit<AdminBlogPost, 'id'
   const posts = loadPosts();
   const index = posts.findIndex((p) => p.id === id);
   if (index === -1) return null;
-  const updated: AdminBlogPost = { ...posts[index], ...updates, updatedAt: new Date().toISOString() };
+  const updated: AdminBlogPost = {
+    ...posts[index],
+    ...updates,
+    contentBlocks: undefined,
+    updatedAt: new Date().toISOString(),
+  };
   posts[index] = updated;
   savePosts(posts);
   return updated;
