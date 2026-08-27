@@ -40,7 +40,7 @@ export default function Navbar() {
           className="text-[11px] sm:text-xs tracking-wider font-medium"
           style={{ fontFamily: "Hanken Grotesk, sans-serif", letterSpacing: "0.08em" }}
         >
-          As an Amazon Associate, we may earn from qualifying buys.
+          As an Affiliate, we may earn from qualifying buys.
         </p>
       </div>
 
